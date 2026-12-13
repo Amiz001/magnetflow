@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  /* Backgrounds */
+  --bg-main: #080C18;
+  --bg-sidebar: #0B1020;
+  --bg-secondary: #101727;
+  --bg-elevated: #151E30;
+  --bg-hover: #1B263B;
+  --bg-active: #172B4A;
+
+  /* Brand Colors */
+  --brand-primary: #2563EB;
+  --brand-bright: #168BFF;
+  --brand-cyan: #06B6E9;
+  --brand-soft: #93C5FD;
+  --brand-hover: #3B82F6;
+
+  /* Typography */
+  --text-primary: #F4F7FF;
+  --text-secondary: #A0ACC2;
+  --text-muted: #68758D;
+  --text-disabled: #46536B;
+  --text-on-brand: #F4F7FF;
+
+  /* Borders */
+  --border-default: #202B40;
+  --border-subtle: #182235;
+  --border-focus: #3B82F6;
+
+  /* Semantic Colors */
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-error: #F87171;
+
+  /* Overlays & Menus */
+  --overlay-backdrop: rgba(4, 7, 15, 0.72);
+  --shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 1px var(--border-default);
+  --logo-surface: transparent;
+  --logo-padding: 0px;
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  /* Backgrounds */
+  --bg-main: #F5F7FB;
+  --bg-sidebar: #EAEFF7;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #E2E9F5;
+  --bg-active: #DBEAFE;
+
+  /* Brand Colors */
+  --brand-primary: #2563EB;
+  --brand-bright: #1D4ED8;
+  --brand-cyan: #0284C7;
+  --brand-soft: #1E40AF;
+  --brand-hover: #1D4ED8;
+
+  /* Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-disabled: #94A3B8;
+  --text-on-brand: #F4F7FF;
+
+  /* Borders */
+  --border-default: #CBD5E1;
+  --border-subtle: #DCE3EE;
+  --border-focus: #2563EB;
+
+  /* Semantic Colors */
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+
+  /* Overlays & Menus */
+  --overlay-backdrop: rgba(15, 23, 42, 0.45);
+  --shadow-floating: 0 12px 30px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--border-default);
+  --logo-surface: #0B1020;
+  --logo-padding: 8px 12px;
+
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* Native Windows Title Bar Drag Regions */
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Tabular Numbers for Transfer Metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained Focus Indicators */
+*:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -1px;
+}
+
+/* Subtle Desktop Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-disabled);
+}
+
+/* Floating Menu Shadow */
+.floating-surface {
+  box-shadow: var(--shadow-floating);
+}
