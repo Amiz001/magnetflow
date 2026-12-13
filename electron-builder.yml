@@ -1,0 +1,48 @@
+appId: com.magnetflow.desktop
+productName: MagnetFlow
+copyright: Copyright © 2026 MagnetFlow
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/icon.ico
+  - build/icon.png
+  - assets/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - build/icon.ico
+  - build/icon.png
+  - assets/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  executableName: MagnetFlow
+  requestedExecutionLevel: asInvoker
+  verifyUpdateCodeSignature: false
+nsis:
+  artifactName: MagnetFlow-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MagnetFlow
+  uninstallDisplayName: MagnetFlow
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: MagnetFlow-Portable-${version}.${ext}
+  unpackDirName: MagnetFlow
